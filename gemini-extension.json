@@ -1,0 +1,11 @@
+{
+  "name": "falpha",
+  "version": "1.0.0",
+  "description": "Research US stocks with fAlpha's explainable model signals: a ticker's reading and drivers, side-by-side comparisons, sector screens, and what moved a signal. Read-only; model output, not investment advice.",
+  "mcpServers": {
+    "falpha": {
+      "type": "http",
+      "url": "https://agent.falpha.ai/mcp"
+    }
+  }
+}
