@@ -47,25 +47,25 @@ each client are at https://falpha.ai/mcp#connect-token.
 
 - **falpha_signal_desk_card**
   - Title: Signal card
-  - Description: The model's current reading on one ticker: the equity indicator (EI, signed: positive leans long, negative leans short), the signal's risk-adjusted track record, and the driver carrying the reading, with the date the signal is for.
+  - Description: fAlpha's current model reading on one ticker, computed by quantitative models from numerical market data (no language model sets the number): the Check (signed: positive leans long, negative leans short) and the driver carrying the reading for the requested horizon and regime, the direction and Check at all three horizons for that regime (`horizons`), and the date the signal is for.
 - **falpha_signal_desk_compare**
   - Title: Compare two signals
-  - Description: Two tickers side by side on the current signal, with which of the two carries the stronger reading.
+  - Description: Two tickers side by side on the current signal, with which of the two carries the stronger reading (`stronger`; |Check| values within 0.05 of each other are `comparable`).
 - **falpha_signal_desk_history**
   - Title: Signal on a past date
-  - Description: The signal and its drivers as they stood on a past date, read point-in-time: only data available on that date is used.
+  - Description: The signal and its drivers stored for a past date (the newest reading on or before it).
 - **falpha_signal_desk_performance**
   - Title: Signal performance over a range
-  - Description: How a ticker performed over a date range and how the signal would have performed if followed, measured against a benchmark.
+  - Description: How a ticker moved over a date range against a benchmark, and the excess return taken in the direction of the signal on the range's first day.
 - **falpha_signal_desk_flips**
   - Title: Signal direction flips
   - Description: The dates the signal changed direction (long to short or back) over a lookback window, the drivers at each change, and the current direction.
 - **falpha_signal_desk_curve**
   - Title: Signal term structure
-  - Description: The model's term structure for a ticker: the equity indicator's direction from one day out to six months, the curve's shape (strengthening, weakening or flipping) and whether the sign changes across horizons.
+  - Description: The model's term structure for a ticker: the Check's direction from one day out to six months, the curve's shape (strengthening, weakening or flipping), whether the sign changes across horizons, and near/mid/long summary legs, each marked `mixed` when its points lean both ways.
 - **falpha_screener_desk**
   - Title: Screen the covered universe
-  - Description: Ranks fAlpha's covered universe (about 5,000 US equities) by the current signal, either the equity indicator or the signal's realized Sharpe ratio, filtered by direction, sector or a minimum Sharpe ratio.
+  - Description: Ranks fAlpha's covered universe (5k+ US equities) by the current signal, either the Check or the signal's realized Sharpe ratio, filtered by direction, sector or a minimum Sharpe ratio.
 - **falpha_screener_desk_coverage**
   - Title: Coverage check
   - Description: Whether a ticker is in fAlpha's covered universe, with its sector and latest signal date, or a page through the universe.
@@ -74,13 +74,13 @@ each client are at https://falpha.ai/mcp#connect-token.
   - Description: fAlpha's daily news sentiment score for a ticker, with the articles it was computed from and the date of the reading.
 - **falpha_sentiment_desk_trend**
   - Title: News sentiment trend
-  - Description: How news sentiment has moved over a window: the current reading, the change since the window opened, the direction, the high/low band and the daily series.
+  - Description: How news sentiment has moved over a window: the current reading (the newest scored day, with its date and article count), the change since the window opened, the direction, the high/low band and the daily series.
 - **falpha_analyst_desk**
   - Title: Analyst coverage
   - Description: Sell-side coverage for a ticker: recent price-target calls with source links, an accuracy-weighted consensus lean, and each analyst's historical hit rate, including their accuracy when agreeing and when disagreeing with the fAlpha model.
-- **falpha_research_librarian**
+- **falpha_glossary**
   - Title: Define a fAlpha term
-  - Description: The fAlpha definition of a term the desks return: EI (equity indicator), VICE, drivers, Sharpe, Sortino, percent_positive_pnl, signal flip, term structure.
+  - Description: The fAlpha definition of a term the desks return: Check, drivers, Sharpe, Sortino, percent_positive_pnl, signal flip, term structure.
 - **falpha_filings_scout**
   - Title: SEC filings
   - Description: Recent SEC filings for a ticker from SEC EDGAR (10-K, 10-Q and 8-K by default), newest first, each with its filing date and document URL.

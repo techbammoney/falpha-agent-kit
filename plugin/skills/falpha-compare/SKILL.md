@@ -8,10 +8,10 @@ description: Compare two or more US stocks on fAlpha's model signal: direction, 
 1. For exactly two tickers, call `falpha_signal_desk_compare`. For three or more, call
    `falpha_signal_desk_card` for each, with the same horizon and regime (default `hp2m`,
    `neutral`, unless the user says otherwise).
-2. Show one table: ticker, direction, EI, quality (Sharpe and hit rate when present), dominant
+2. Show one table: ticker, direction, Check, quality (Sharpe and hit rate when present), dominant
    driver, date.
-3. Say which carries the stronger reading and on what horizon. "Stronger" means a larger EI
-   magnitude, nothing more. If readings disagree across horizons and it matters,
+3. Say which carries the stronger reading and on what horizon. "Stronger" means a larger
+   |Check|, nothing more. If readings disagree across horizons and it matters,
    `falpha_signal_desk_curve` shows the term structure for each.
 
 ## Ground rules (every answer)
@@ -22,7 +22,7 @@ description: Compare two or more US stocks on fAlpha's model signal: direction, 
   say so next to the figure.
 - If a tool returns `status: "no_data"`, a refusal such as `plan_not_entitled` or
   `ticker_not_in_plan`, or an error, say that plainly. Do not fill the gap.
-- The equity indicator (EI) is a signed model score (positive leans up, negative leans down,
-  relative to the index), not a probability.
+- The Check is a signed model score (positive leans up, negative leans down, relative to the
+  index), not a probability.
 - Never present a reading as a recommendation to buy or sell. Close with: "fAlpha signals are
   model output, not investment advice."

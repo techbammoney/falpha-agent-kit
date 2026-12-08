@@ -11,8 +11,8 @@ description: Explain what changed fAlpha's reading on a stock: when the signal f
    `as_of_date`. It reads point-in-time, using only data available on that date.
 3. For a range, `falpha_signal_desk_performance` gives how the stock and the signal performed
    between two dates. Report the figures with their dates; they describe the past only.
-4. If the user asks what a term means (EI, drivers, regime), call
-   `falpha_research_librarian`.
+4. If the user asks what a term means (Check, drivers, regime), call
+   `falpha_glossary`.
 
 Explain drivers as what changed the reading over the seven days before each date.
 
@@ -24,7 +24,7 @@ Explain drivers as what changed the reading over the seven days before each date
   say so next to the figure.
 - If a tool returns `status: "no_data"`, a refusal such as `plan_not_entitled` or
   `ticker_not_in_plan`, or an error, say that plainly. Do not fill the gap.
-- The equity indicator (EI) is a signed model score (positive leans up, negative leans down,
-  relative to the index), not a probability.
+- The Check is a signed model score (positive leans up, negative leans down, relative to the
+  index), not a probability.
 - Never present a reading as a recommendation to buy or sell. Close with: "fAlpha signals are
   model output, not investment advice."

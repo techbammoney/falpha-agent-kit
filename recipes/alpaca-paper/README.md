@@ -3,8 +3,8 @@
 A small agent you can read in one sitting. It:
 
 1. **Reads** fAlpha's signal card for each ticker over fAlpha's MCP server (read-only).
-2. **Decides** go or no-go with its own rule: long-only, a threshold on fAlpha's equity
-   indicator, and skip anything stale or missing.
+2. **Decides** go or no-go with its own rule: long-only, a threshold on fAlpha's Check,
+   and skip anything stale or missing.
 3. **Trades** on your Alpaca **paper** account through Alpaca's own MCP server
    (`alpaca-mcp-server`). The script forces `ALPACA_PAPER_TRADE=true` for the server it
    starts; there is no live-trading path.
@@ -28,7 +28,7 @@ export ALPACA_API_KEY=... ALPACA_SECRET_KEY=...   # Alpaca PAPER keys
 ```bash
 python recipe.py --tickers NVDA,AAPL,MSFT                 # decide and log; no orders
 python recipe.py --tickers NVDA,AAPL,MSFT --execute       # also place paper orders for "buy"
-python recipe.py --tickers NVDA --horizon hp5d --min-ei 0.7 --notional 250
+python recipe.py --tickers NVDA --horizon hp5d --min-check 0.7 --notional 250
 python recipe.py --verify-log decisions.jsonl             # re-check the hash chain
 ```
 
@@ -37,9 +37,9 @@ derived from the ticker and the decision time, so a retried run cannot double-bu
 
 ## Make it yours
 
-Replace `decide(evidence, min_ei)` with your own agent: another rule, a model, or an LLM call.
+Replace `decide(evidence, min_check)` with your own agent: another rule, a model, or an LLM call.
 It receives exactly what fAlpha returned:
-- `ei`, `horizon`, `regime`;
+- `check`, `horizon`, `regime`;
 - `signal_date`, `data_as_of`, `stale`;
 - `dominant_driver`;
 - `status`, which is `no_data` with a `reason` for uncovered tickers.
