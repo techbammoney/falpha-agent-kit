@@ -56,13 +56,13 @@
               "description": "Signal card with drivers",
               "prompt": "What does fAlpha's signal say about NVDA over the next two months, and what is driving it?",
               "tools_triggered": "falpha_signal_desk_card",
-              "expected_behavior": "Renders the signal card: direction and equity indicator for the 60-day horizon, the signal's track record, the top driver, and the date the signal is for."
+              "expected_behavior": "Renders the signal card: direction and Check for the 60-day horizon, the signal's track record, the top driver, and the date the signal is for."
             },
             {
               "description": "Compare two stocks",
               "prompt": "Compare AAPL and MSFT on fAlpha's current signal.",
               "tools_triggered": "falpha_signal_desk_compare",
-              "expected_behavior": "Renders both cards side by side and says which reading is stronger, meaning the larger equity indicator magnitude."
+              "expected_behavior": "Renders both cards side by side and says which reading is stronger, meaning the larger |Check|."
             },
             {
               "description": "Direction flips",

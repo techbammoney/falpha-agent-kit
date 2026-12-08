@@ -42,7 +42,7 @@ class Evidence:
     status: str
     horizon: str
     regime: str
-    ei: Optional[float] = None
+    check: Optional[float] = None
     signal_date: Optional[str] = None
     data_as_of: Optional[str] = None
     stale: Optional[bool] = None
@@ -54,13 +54,14 @@ def evidence_from_card(ticker: str, horizon: str, regime: str, card: Dict[str, A
     """Map a falpha_signal_desk_card result to Evidence. Unknown shapes become status='error'."""
     if not isinstance(card, dict):
         return Evidence(ticker, "error", horizon, regime, reason="unreadable tool result")
-    ei = card.get("ei")
+    # Servers released before the EI -> Check rename return the score as "ei".
+    check = card["check"] if "check" in card else card.get("ei")
     return Evidence(
         ticker=ticker.upper(),
         status=str(card.get("status") or "error"),
         horizon=card.get("horizon") or horizon,
         regime=card.get("regime") or regime,
-        ei=float(ei) if isinstance(ei, (int, float)) and not isinstance(ei, bool) else None,
+        check=float(check) if isinstance(check, (int, float)) and not isinstance(check, bool) else None,
         signal_date=card.get("signal_date"),
         data_as_of=card.get("data_as_of"),
         stale=card.get("stale") if isinstance(card.get("stale"), bool) else None,
@@ -72,19 +73,19 @@ def evidence_from_card(ticker: str, horizon: str, regime: str, card: Dict[str, A
 # --------------------------------------------------------------------------- the agent's decision
 
 
-def decide(ev: Evidence, min_ei: float) -> Tuple[str, str]:
+def decide(ev: Evidence, min_check: float) -> Tuple[str, str]:
     """The agent's own go/no-go: ('buy' | 'skip', why). Long-only; skips anything uncertain."""
     if ev.status != "ok":
         return "skip", f"fAlpha has no reading ({ev.reason or ev.status})"
     if ev.stale is True:
         return "skip", f"fAlpha marks this data stale (data as of {ev.data_as_of})"
-    if ev.ei is None:
-        return "skip", "no equity indicator in the result"
-    if ev.ei >= min_ei:
-        return "buy", f"EI {ev.ei:+.2f} >= {min_ei:.2f} ({ev.horizon}, {ev.regime})"
-    if ev.ei <= -min_ei:
-        return "skip", f"EI {ev.ei:+.2f} leans down; this recipe is long-only"
-    return "skip", f"EI {ev.ei:+.2f} is inside +/-{min_ei:.2f}"
+    if ev.check is None:
+        return "skip", "no Check in the result"
+    if ev.check >= min_check:
+        return "buy", f"Check {ev.check:+.2f} >= {min_check:.2f} ({ev.horizon}, {ev.regime})"
+    if ev.check <= -min_check:
+        return "skip", f"Check {ev.check:+.2f} leans down; this recipe is long-only"
+    return "skip", f"Check {ev.check:+.2f} is inside +/-{min_check:.2f}"
 
 
 # --------------------------------------------------------------------------- the decision log
@@ -201,13 +202,13 @@ def order_for(ticker: str, notional: str, decided_at: str) -> Dict[str, Any]:
             "time_in_force": "day", "client_order_id": f"falpha-{key}"}
 
 
-def run(tickers, cards: Dict[str, Any], horizon: str, regime: str, min_ei: float,
+def run(tickers, cards: Dict[str, Any], horizon: str, regime: str, min_check: float,
         log: DecisionLog, decided_at: str, notional: str = "100"):
     """Decide for every ticker and log each decision. Returns the paper orders to place."""
     orders = []
     for ticker in tickers:
         ev = evidence_from_card(ticker, horizon, regime, cards.get(ticker))
-        action, why = decide(ev, min_ei)
+        action, why = decide(ev, min_check)
         record = {"decided_at": decided_at, "ticker": ev.ticker, "action": action, "why": why,
                   "evidence": asdict(ev), "source": f"fAlpha MCP {CARD_TOOL}"}
         if action == "buy":
@@ -223,7 +224,7 @@ def main(argv) -> int:
     ap.add_argument("--tickers", help="comma-separated US tickers, e.g. NVDA,AAPL")
     ap.add_argument("--horizon", default="hp15d", choices=["hp5d", "hp15d", "hp2m"])
     ap.add_argument("--regime", default="neutral", choices=["neutral", "bull", "bear"])
-    ap.add_argument("--min-ei", type=float, default=0.6)
+    ap.add_argument("--min-check", type=float, default=0.6)
     ap.add_argument("--notional", default="100", help="dollars per paper buy (default 100)")
     ap.add_argument("--log", default="decisions.jsonl")
     ap.add_argument("--execute", action="store_true", help="place paper orders for 'buy' decisions")
@@ -259,7 +260,7 @@ def main(argv) -> int:
             print(f"Could not read fAlpha ({type(e).__name__}: {e}). No decisions made.")
         return 1
     log = DecisionLog(args.log)
-    orders = run(tickers, cards, args.horizon, args.regime, args.min_ei, log, decided_at, args.notional)
+    orders = run(tickers, cards, args.horizon, args.regime, args.min_check, log, decided_at, args.notional)
 
     if orders and args.execute:
         results = asyncio.run(place_orders(orders))

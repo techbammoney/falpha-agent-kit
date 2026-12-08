@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 import recipe  # noqa: E402
 
-OK_CARD = {"status": "ok", "ticker": "NVDA", "horizon": "hp15d", "regime": "neutral", "ei": 0.71,
+OK_CARD = {"status": "ok", "ticker": "NVDA", "horizon": "hp15d", "regime": "neutral", "check": 0.71,
            "signal_date": "2026-09-25", "data_as_of": "2026-09-25", "stale": False, "dominant_driver": "price"}
 
 
@@ -23,21 +23,24 @@ def card(**over):
 
 def test_evidence_keeps_what_the_tool_returned():
     ev = recipe.evidence_from_card("nvda", "hp15d", "neutral", card())
-    assert (ev.ticker, ev.status, ev.ei, ev.data_as_of, ev.stale) == ("NVDA", "ok", 0.71, "2026-09-25", False)
+    assert (ev.ticker, ev.status, ev.check, ev.data_as_of, ev.stale) == ("NVDA", "ok", 0.71, "2026-09-25", False)
     missing = recipe.evidence_from_card("ZZZZ", "hp15d", "neutral",
                                         {"status": "no_data", "reason": "ticker_not_covered"})
-    assert (missing.status, missing.ei, missing.reason) == ("no_data", None, "ticker_not_covered")
+    assert (missing.status, missing.check, missing.reason) == ("no_data", None, "ticker_not_covered")
     assert recipe.evidence_from_card("X", "hp15d", "neutral", None).status == "error"
-    assert recipe.evidence_from_card("X", "hp15d", "neutral", card(ei=True)).ei is None  # a bool is not a score
+    assert recipe.evidence_from_card("X", "hp15d", "neutral", card(check=True)).check is None  # a bool is not a score
+    legacy = {k: v for k, v in card().items() if k != "check"}
+    legacy["ei"] = 0.5  # a server released before the rename
+    assert recipe.evidence_from_card("X", "hp15d", "neutral", legacy).check == 0.5
 
 
 @pytest.mark.parametrize("over, action, why_part", [
-    ({}, "buy", "EI +0.71 >= 0.60"),
-    ({"ei": -0.8}, "skip", "long-only"),
-    ({"ei": 0.3}, "skip", "inside +/-0.60"),
+    ({}, "buy", "Check +0.71 >= 0.60"),
+    ({"check": -0.8}, "skip", "long-only"),
+    ({"check": 0.3}, "skip", "inside +/-0.60"),
     ({"stale": True}, "skip", "stale"),
     ({"status": "no_data", "reason": "no_signal"}, "skip", "no reading (no_signal)"),
-    ({"ei": None}, "skip", "no equity indicator"),
+    ({"check": None}, "skip", "no Check"),
 ])
 def test_the_agent_decides_long_only_and_skips_anything_uncertain(over, action, why_part):
     got_action, why = recipe.decide(recipe.evidence_from_card("NVDA", "hp15d", "neutral", card(**over)), 0.6)
@@ -69,7 +72,7 @@ def test_the_alpaca_server_is_always_started_in_paper_mode():
 
 def test_a_dry_run_logs_every_ticker_and_orders_only_the_buys(tmp_path):
     log = recipe.DecisionLog(str(tmp_path / "d.jsonl"))
-    cards = {"NVDA": card(), "AAPL": card(ticker="AAPL", ei=0.2), "ZZZZ": {"status": "no_data", "reason": "ticker_not_covered"}}
+    cards = {"NVDA": card(), "AAPL": card(ticker="AAPL", check=0.2), "ZZZZ": {"status": "no_data", "reason": "ticker_not_covered"}}
     orders = recipe.run(["NVDA", "AAPL", "ZZZZ"], cards, "hp15d", "neutral", 0.6, log, "2026-09-26T14:00:00Z", "250")
     assert [o["symbol"] for o in orders] == ["NVDA"]
     order = orders[0]
