@@ -15,4 +15,4 @@ not investment advice.
 | How has news sentiment on AMD moved over the last 30 days? | `falpha_sentiment_desk_trend` |
 | Show AAPL's latest 10-Q and its reported revenue from SEC XBRL filings. | `falpha_filings_scout`, `falpha_filings_scout_facts` |
 | What is the US macro backdrop right now: fed funds, CPI and unemployment? | `falpha_macro_desk` |
-| What does "equity indicator" mean in fAlpha's results? | `falpha_research_librarian` |
+| What does "Check" mean in fAlpha's results? | `falpha_glossary` |

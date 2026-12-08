@@ -15,7 +15,7 @@ description: Research one US-listed stock with fAlpha: the model's reading acros
    the user wants reported fundamentals.
 
 Present a short brief:
-- the reading per horizon, with direction, EI and date;
+- the reading per horizon, with direction, Check and date;
 - the dominant driver, explained as what changed the reading over the last seven days, not a
   judgement on the stock;
 - the sentiment trend, analyst coverage and any fundamentals, each with its date and source.
@@ -28,7 +28,7 @@ Present a short brief:
   say so next to the figure.
 - If a tool returns `status: "no_data"`, a refusal such as `plan_not_entitled` or
   `ticker_not_in_plan`, or an error, say that plainly. Do not fill the gap.
-- The equity indicator (EI) is a signed model score (positive leans up, negative leans down,
-  relative to the index), not a probability.
+- The Check is a signed model score (positive leans up, negative leans down, relative to the
+  index), not a probability.
 - Never present a reading as a recommendation to buy or sell. Close with: "fAlpha signals are
   model output, not investment advice."
