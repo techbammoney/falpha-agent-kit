@@ -12,7 +12,7 @@ description: Explain what changed fAlpha's reading on a stock: when the signal f
 3. For a range, `falpha_signal_desk_performance` gives how the stock and the signal performed
    between two dates. Report the figures with their dates; they describe the past only.
 4. If the user asks what a term means (EI, drivers, regime), call
-   `falpha_research_librarian`.
+   `falpha_glossary`.
 
 Explain drivers as what changed the reading over the seven days before each date.
 

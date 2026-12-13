@@ -1,0 +1,26 @@
+{
+  "name": "falpha",
+  "displayName": "fAlpha",
+  "version": "1.0.0",
+  "description": "Research US stocks with fAlpha's explainable model signals: a ticker's reading and drivers, side-by-side comparisons, sector screens, and what moved a signal. Read-only; model output, not investment advice.",
+  "logo": "codex-plugin/assets/logo.png",
+  "suggestedPrompts": [
+    "What does fAlpha's signal say about NVDA over the next two months?",
+    "Compare AAPL and MSFT on fAlpha's current signal.",
+    "When did fAlpha's signal on TSLA last change direction?"
+  ],
+  "author": {
+    "name": "fAlpha.ai, Inc.",
+    "url": "https://falpha.ai"
+  },
+  "homepage": "https://falpha.ai/mcp",
+  "repository": "https://github.com/techbammoney/falpha-agent-kit",
+  "license": "MIT",
+  "keywords": [
+    "finance",
+    "equities",
+    "signals",
+    "research",
+    "mcp"
+  ]
+}
