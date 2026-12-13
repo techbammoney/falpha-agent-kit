@@ -6,11 +6,11 @@ description: Screen fAlpha's covered US stocks by the current model signal, opti
 # Screen with fAlpha
 
 1. Call `falpha_screener_desk` with the user's sector, direction (`long`, `short` or `any`),
-   ranking (`ei` for signal strength, `sharpe` for realized quality), horizon, regime and
+   ranking (`check` for signal strength, `sharpe` for realized quality), horizon, regime and
    `top_k`.
 2. Read the result's `universe` field and say which set was ranked. On some accounts it is
    only the tickers that account covers today, not the whole universe.
-3. Show the rows with ticker, direction, EI, the ranking statistic and date. Offer
+3. Show the rows with ticker, direction, Check, the ranking statistic and date. Offer
    `falpha_signal_desk_card` for any row the user wants to look at.
 
 ## Ground rules (every answer)
@@ -21,7 +21,7 @@ description: Screen fAlpha's covered US stocks by the current model signal, opti
   say so next to the figure.
 - If a tool returns `status: "no_data"`, a refusal such as `plan_not_entitled` or
   `ticker_not_in_plan`, or an error, say that plainly. Do not fill the gap.
-- The equity indicator (EI) is a signed model score (positive leans up, negative leans down,
-  relative to the index), not a probability.
+- The Check is a signed model score (positive leans up, negative leans down, relative to the
+  index), not a probability.
 - Never present a reading as a recommendation to buy or sell. Close with: "fAlpha signals are
   model output, not investment advice."
