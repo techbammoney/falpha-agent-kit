@@ -47,14 +47,14 @@ each client are at https://falpha.ai/mcp#connect-token.
 ## Tools
 
 <!-- tools:start -->
-17 read-only tools, as listed by fAlpha version 2026.09.23.
+17 read-only tools, as listed by fAlpha version 2026.12.07.
 
 - **falpha_signal_desk_card**
   - Title: Signal card
-  - Description: fAlpha's current model reading on one ticker, computed by quantitative models from numerical market data (no language model sets the number): the Check (signed: positive leans long, negative leans short) and the driver carrying the reading for the requested horizon and regime, the direction and Check at all three horizons for that regime (`horizons`), and the date the signal is for.
+  - Description: fAlpha's current model reading on one ticker, computed by quantitative models from numerical market data (no language model sets the number): the Check (fAlpha's signed directional score: positive leans long, negative leans short) and the driver carrying the reading for the requested horizon and regime, the direction and Check at all three horizons for that regime (`horizons`), and the date the signal is for.
 - **falpha_signal_desk_compare**
   - Title: Compare two signals
-  - Description: Two tickers side by side on the current signal, with which of the two carries the stronger reading (`stronger`; |Check| values within 0.05 of each other are `comparable`).
+  - Description: Two tickers side by side on the current signal, with which of the two carries the stronger reading (`stronger`; Check magnitudes within 0.05 of each other are `comparable`).
 - **falpha_signal_desk_history**
   - Title: Signal on a past date
   - Description: The signal and its drivers stored for a past date (the newest reading on or before it).
@@ -69,10 +69,10 @@ each client are at https://falpha.ai/mcp#connect-token.
   - Description: The model's term structure for a ticker: the Check's direction from one day out to six months, the curve's shape (strengthening, weakening or flipping), whether the sign changes across horizons, and near/mid/long summary legs, each marked `mixed` when its points lean both ways.
 - **falpha_screener_desk**
   - Title: Screen the covered universe
-  - Description: Ranks fAlpha's covered universe (5k+ US equities) by the current signal, either the Check or the signal's realized Sharpe ratio, filtered by direction, sector or a minimum Sharpe ratio.
+  - Description: Ranks fAlpha's covered universe (every US ticker with a signal on the latest model run) by the current signal, either the Check or the signal's realized Sharpe ratio, filtered by direction, sector or a minimum Sharpe ratio.
 - **falpha_screener_desk_coverage**
   - Title: Coverage check
-  - Description: Whether a ticker is in fAlpha's covered universe, with its sector and latest signal date, or a page through the universe.
+  - Description: Whether a ticker is in fAlpha's covered universe (a signal on the latest complete model run, the same list as the REST API's /tickers/available), with its sector and latest signal date, or a page through the universe with its count and run date.
 - **falpha_sentiment_desk**
   - Title: News sentiment
   - Description: fAlpha's daily news sentiment score for a ticker, with the articles it was computed from and the date of the reading.
@@ -84,7 +84,7 @@ each client are at https://falpha.ai/mcp#connect-token.
   - Description: Sell-side coverage for a ticker: recent price-target calls with source links, an accuracy-weighted consensus lean, and each analyst's historical hit rate, including their accuracy when agreeing and when disagreeing with the fAlpha model.
 - **falpha_glossary**
   - Title: Define a fAlpha term
-  - Description: The fAlpha definition of a term the desks return: Check, drivers, Sharpe, Sortino, percent_positive_pnl, signal flip, term structure.
+  - Description: The fAlpha definition of a term the desks return: the Check, drivers, Sharpe, Sortino, percent_positive_pnl, signal flip, term structure.
 - **falpha_filings_scout**
   - Title: SEC filings
   - Description: Recent SEC filings for a ticker from SEC EDGAR (10-K, 10-Q and 8-K by default), newest first, each with its filing date and document URL.
